@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secuencia didáctica integradora</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --ink:#1e293b; --muted:#5b6476; --line:#dfe4ee;
+  --brand:#0b6b3a; --brand-2:#14864f; --brand-soft:#e7f4ec; --gold:#c9a227; --gold-soft:#f7edc8; --green-dark:#0a4a2c;
+  --ad:#4338ca; --ad-soft:#e8e9ff; --aa:#0f766e; --aa-soft:#dcf5f1;
+  --rd:#b45309; --rd-soft:#fdf0dc; --rf:#be185d; --rf-soft:#fde4ef;
+  --ini:#2563eb; --des:#b45309; --cie:#15803d;
+  --ok:#15803d; --ok-soft:#e3f6e8; --bad:#b91c1c; --bad-soft:#fde6e6; --warn:#a16207; --warn-soft:#fdf4d8;
+  --r:14px; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header.top{background:linear-gradient(120deg,var(--green-dark),var(--brand) 60%,var(--brand-2));color:#fff;padding:22px 16px 18px;border-bottom:5px solid var(--gold)}
+header.top p{color:var(--gold-soft)}
+.wrap{max-width:920px;margin:0 auto;padding:0 16px}
+header.top .wrap{padding:0}
+header.top h1{margin:0;font-size:1.45rem;letter-spacing:-.01em}
+header.top p{margin:4px 0 0;opacity:.9;font-size:.95rem}
+.progress{margin-top:16px;display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:0;border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:600;background:rgba(255,255,255,.16);color:#fff;cursor:default;font-family:inherit}
+.pill.visited{cursor:pointer;background:rgba(255,255,255,.28)}
+.pill.current{background:var(--gold);color:#1f2a1f}
+main{padding:22px 0 110px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow);margin-bottom:18px}
+h2{font-size:1.35rem;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:1.05rem;margin:18px 0 8px}
+.kicker{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#8a6d0f;margin-bottom:4px;border-bottom:2px solid var(--gold)}
+.lead{color:var(--muted);margin:4px 0 14px}
+label{font-weight:600;display:block;margin:12px 0 6px}
+input[type=text],select,textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:72px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand-2);box-shadow:0 0 0 3px var(--brand-soft)}
+.hint{color:var(--muted);font-size:.86rem;margin:-2px 0 6px}
+.btn{font:inherit;font-weight:600;border-radius:10px;padding:10px 18px;border:1.5px solid var(--brand);background:var(--brand);color:#fff;cursor:pointer}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:#fff;color:var(--brand)}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btn-link{font:inherit;font-size:.85rem;font-weight:600;background:none;border:0;color:var(--brand);cursor:pointer;padding:2px 0;text-decoration:underline}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:680px){.grid2{grid-template-columns:1fr}}
+.route{counter-reset:r;list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.route li{counter-increment:r;display:flex;gap:10px;align-items:flex-start}
+.route li::before{content:counter(r);flex:0 0 26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:.85rem}
+/* teoría */
+.gloss{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+@media (max-width:760px){.gloss{grid-template-columns:1fr 1fr}}
+.g{border-radius:12px;padding:12px;font-size:.9rem}
+.g b{display:block;font-size:1.15rem}
+.g.ad{background:var(--ad-soft)} .g.ad b{color:var(--ad)}
+.g.aa{background:var(--aa-soft)} .g.aa b{color:var(--aa)}
+.g.rd{background:var(--rd-soft)} .g.rd b{color:var(--rd)}
+.g.rf{background:var(--rf-soft)} .g.rf b{color:var(--rf)}
+.flow{display:grid;gap:8px;margin:12px 0}
+.frow{display:grid;grid-template-columns:120px 1fr 28px 1fr;gap:8px;align-items:stretch}
+.fmom{border-radius:10px;color:#fff;font-weight:700;font-size:.85rem;display:flex;flex-direction:column;justify-content:center;padding:8px 10px}
+.fmom small{font-weight:500;opacity:.9}
+.fbox{border-radius:10px;padding:8px 10px;font-size:.88rem}
+.fbox.ad{background:var(--ad-soft);border-left:4px solid var(--ad)}
+.fbox.aa{background:var(--aa-soft);border-left:4px solid var(--aa)}
+.farrow{display:grid;place-items:center;color:var(--muted);font-weight:700}
+.fdata{grid-column:2 / 5;background:#f1f5f9;border-radius:10px;padding:8px 10px;font-size:.88rem}
+@media (max-width:620px){.frow{grid-template-columns:1fr}.farrow{transform:rotate(90deg);height:18px}.fdata{grid-column:auto}}
+table.t{width:100%;border-collapse:collapse;font-size:.9rem;margin:8px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{background:#f1f5f9}
+.tablewrap{overflow-x:auto}
+.mirror{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+@media (max-width:620px){.mirror{grid-template-columns:1fr}}
+.checklist{padding-left:0;list-style:none}
+.checklist li{padding:4px 0 4px 28px;position:relative}
+.checklist li::before{content:"✓";position:absolute;left:4px;color:var(--ok);font-weight:800}
+/* ordenar */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.chip{background:#f1f5f9;border-radius:999px;padding:4px 11px;font-size:.82rem}
+.chip b{font-weight:700}
+.instr{background:var(--brand-soft);border-radius:10px;padding:10px 12px;font-size:.92rem;margin:0 0 12px}
+.olist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.ocard{display:flex;align-items:stretch;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px;cursor:grab;user-select:none;touch-action:manipulation}
+.olist.done .ocard{cursor:default}
+.ocard.ok{border-color:var(--ok);background:var(--ok-soft)}
+.ocard.bad{border-color:var(--bad);background:var(--bad-soft)}
+.ocard.sortable-ghost{opacity:.35}
+.ocard.sortable-chosen{box-shadow:0 8px 22px rgba(67,56,202,.22)}
+.num{flex:0 0 28px;height:28px;border-radius:50%;background:#f1f5f9;font-weight:700;font-size:.85rem;display:grid;place-items:center;align-self:center}
+.obody{flex:1;min-width:0}
+.obody p{margin:4px 0 0;font-size:.93rem}
+.otags{display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.03em}
+.tag.AD{background:var(--ad-soft);color:var(--ad)} .tag.AA{background:var(--aa-soft);color:var(--aa)}
+.tag.RD{background:var(--rd-soft);color:var(--rd)} .tag.RF{background:var(--rf-soft);color:var(--rf)}
+.mom{font-size:.72rem;font-weight:700;border-radius:6px;padding:2px 7px;color:#fff}
+.mom.ini{background:var(--ini)} .mom.des{background:var(--des)} .mom.cie{background:var(--cie)}
+.mv{display:flex;flex-direction:column;gap:4px;justify-content:center}
+.mv button{width:34px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1rem;color:var(--muted)}
+.mv button:hover{border-color:var(--brand-2);color:var(--brand)}
+.oactions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.fb{margin-top:12px;border-radius:10px;padding:0;font-size:.93rem}
+.fb.show{padding:10px 12px}
+.fb.ok{background:var(--ok-soft);color:#14532d}
+.fb.bad{background:var(--bad-soft);color:#7f1d1d}
+.fb.warnbox{background:var(--warn-soft);color:#713f12;border:1px solid #ecd58a}
+.why{margin-top:14px;border-left:4px solid var(--cie);background:#f0fbf3;border-radius:0 10px 10px 0;padding:10px 14px;font-size:.93rem}
+/* campos con revisión */
+.field{margin-bottom:6px}
+.fmeta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:4px;font-size:.82rem;flex-wrap:wrap}
+.count{color:var(--muted)} .count.ok{color:var(--ok);font-weight:600} .count.no{color:var(--bad);font-weight:600}
+.fres{margin-top:6px;border-radius:10px;padding:10px 12px;font-size:.87rem}
+.fres.clean{background:var(--ok-soft);color:#14532d}
+.fres.issues{background:#fff8ec;border:1px solid #f3dfb8}
+.fres ul{margin:4px 0 6px;padding-left:20px}
+.fres li.e{color:var(--bad)} .fres li.w{color:var(--warn)}
+.block{border:1px solid var(--line);border-radius:12px;padding:4px 14px 12px;margin:12px 0;background:#fcfcfe}
+.block h3{display:flex;align-items:center;gap:8px;margin-top:12px}
+.block.ini{border-left:5px solid var(--ini)} .block.des{border-left:5px solid var(--des)} .block.cie{border-left:5px solid var(--cie)}
+.radios{display:flex;gap:8px;flex-wrap:wrap}
+.radios label{font-weight:500;margin:0;display:flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;background:#fff}
+.radios label:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+details.help{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+details.help summary{cursor:pointer;font-weight:600;color:var(--brand)}
+/* acciones */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+@media (max-width:680px){.acts{grid-template-columns:1fr}}
+.act{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:500;margin:0;background:#fff;font-size:.92rem}
+.act input{margin-top:4px;accent-color:var(--brand);width:17px;height:17px;flex:0 0 auto}
+.act.sel{border-color:var(--brand);background:var(--brand-soft)}
+.counter-sel{font-weight:700;color:var(--brand)}
+/* resumen */
+#resumen h3{border-bottom:2px solid var(--brand-soft);padding-bottom:4px}
+.rpair{display:grid;grid-template-columns:62px 1fr;gap:8px;margin:6px 0;font-size:.93rem}
+.rmom{font-weight:700;margin:12px 0 4px;color:var(--brand)}
+.sign{margin-top:44px;text-align:center}
+.sign div{border-top:1px solid var(--ink);width:260px;margin:0 auto;padding-top:4px;font-size:.9rem}
+/* nav */
+nav.bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(6px);z-index:5}
+nav.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;padding-bottom:12px}
+#navinfo{font-size:.85rem;color:var(--muted);text-align:center}
+.toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 16px;border-radius:10px;font-size:.9rem;z-index:9;max-width:calc(100% - 32px);box-shadow:var(--shadow);opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.reset{margin-top:18px;text-align:center}
+.credit{text-align:center;margin-top:22px;padding-top:12px;border-top:2px solid var(--gold);max-width:120px;margin-left:auto;margin-right:auto;font-size:.85rem;font-weight:700;letter-spacing:.2em;color:var(--brand)}
+@media print{
+  header.top,nav.bar,.no-print,.toast{display:none!important}
+  body{background:#fff}
+  main{padding:0}
+  .card{box-shadow:none;border:0;padding:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Secuencia didáctica integradora</h1>
+    <p>A2 · Diseño didáctico de un tema de Psicología &nbsp;·&nbsp; A3 · Reflexión final</p>
+    <div class="progress" id="progress"></div>
+  </div>
+</header>
+<main><div class="wrap" id="app"></div>
+  <footer class="credit no-print">JHB</footer>
+</main>
+<nav class="bar">
+  <div class="wrap">
+    <button class="btn ghost" id="prev">← Atrás</button>
+    <span id="navinfo"></span>
+    <button class="btn" id="next">Continuar →</button>
+  </div>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ================== DATOS ================== */
+const MOM = {ini:'Inicio', des:'Desarrollo', cie:'Cierre'};
+
+const SECUENCIAS = [
+ {id:'fis', kicker:'Ejemplo guiado', titulo:'Ordena una secuencia de ejemplo',
+  asignatura:'Física (Ondulatoria y Estática)', tema:'1.1 Ondas mecánicas: características, ondas transversales y longitudinales',
+  modalidad:'Sesión presencial o sincrónica',
+  why:'La secuencia inicia con un <b>diagnóstico</b> a partir de fenómenos cotidianos; el <b>desarrollo</b> avanza de lo general (características de las ondas) a lo específico (tipos de onda), y el <b>cierre</b> usa una <b>RD</b> para retroalimentar lo trabajado. Observa que cada AD va seguida de su AA, que es su acto reflejo.',
+  cards:[
+   {t:'AD',m:'ini',x:'Presenta situaciones cotidianas con ondas (agua, cuerda, resorte, sismo) y pregunta: ¿qué se propaga?, ¿la materia viaja con la onda?'},
+   {t:'AA',m:'ini',x:'Responde las preguntas con sus conocimientos previos y comparte sus respuestas con el grupo.'},
+   {t:'AD',m:'des',x:'Explica las características y los elementos de las ondas mecánicas con gráficos y demostraciones con cuerdas y resortes.'},
+   {t:'AA',m:'des',x:'Identifica y representa los elementos de una onda mecánica en situaciones cotidianas.'},
+   {t:'AD',m:'des',x:'Explica las ondas transversales y longitudinales según la dirección de vibración y la de propagación.'},
+   {t:'AA',m:'des',x:'Genera ambos tipos de onda con una cuerda y un resorte, y registra sus diferencias.'},
+   {t:'AD',r:'RD',m:'cie',x:'Retroalimenta las participaciones y aclara dudas sobre los conceptos y procedimientos estudiados.'},
+   {t:'AA',m:'cie',x:'Escucha la retroalimentación, plantea sus dudas y corrige o complementa sus apuntes.'}
+  ]},
+ {id:'psi1', kicker:'Psicología · Secuencia 1 de 3', titulo:'Ordena la secuencia de Psicología',
+  asignatura:'Psicología', tema:'1.1 Concepto de psicología y definición etimológica', modalidad:'Sesión presencial o sincrónica',
+  why:'El <b>inicio</b> recupera conocimientos previos con preguntas detonadoras; el <b>desarrollo</b> va del concepto y su etimología a su consolidación como ciencia; el <b>cierre</b> integra todo en un producto (organizador gráfico) y termina con una <b>RF</b> para que el alumno argumente lo aprendido.',
+  cards:[
+   {t:'AD',m:'ini',x:'Recupera conocimientos previos con preguntas detonadoras: ¿qué es la Psicología?, ¿qué significa la palabra?, ¿siempre ha sido una ciencia?'},
+   {t:'AA',m:'ini',x:'Responde verbalmente a partir de sus conocimientos previos.'},
+   {t:'AD',m:'des',x:'Expone el concepto actual de Psicología y su etimología: psyché (alma/mente) y logos (estudio o tratado).'},
+   {t:'AA',m:'des',x:'Registra en su cuaderno los conceptos e ideas principales.'},
+   {t:'AD',m:'des',x:'Explica el paso de la reflexión filosófica a la ciencia, destacando el laboratorio de Wilhelm Wundt (1879).'},
+   {t:'AA',m:'des',x:'Identifica los elementos que permitieron consolidar a la Psicología como ciencia.'},
+   {t:'AD',m:'cie',x:'Solicita elaborar el organizador gráfico «De la reflexión filosófica a la Psicología científica».'},
+   {t:'AA',m:'cie',x:'Elabora el organizador: origen etimológico, antecedentes filosóficos, estudio experimental, consolidación científica y concepto actual.'},
+   {t:'AD',r:'RF',m:'cie',x:'Con base en su organizador, pregunta: ¿por qué actualmente podemos considerar a la Psicología una ciencia?'},
+   {t:'AA',m:'cie',x:'Responde argumentando con los elementos que identificó en su organizador.'}
+  ]},
+ {id:'psi2', kicker:'Psicología · Secuencia 2 de 3', titulo:'Ordena la secuencia de Psicología',
+  asignatura:'Psicología', tema:'2.1.1 Procesos sensoriales: umbrales y adaptación', modalidad:'Sesión presencial o sincrónica',
+  why:'La pregunta detonadora del <b>inicio</b> se retoma en el desarrollo para responderla con los conceptos aprendidos. El <b>cierre</b> combina ambas retroalimentaciones: primero una <b>RD</b> sobre los ejemplos de los alumnos y después una <b>RF</b> sobre su propio aprendizaje.',
+  cards:[
+   {t:'AD',m:'ini',x:'Pregunta: «¿por qué dejas de sentir la ropa que traes puesta, pero sí notas cuando alguien te toca el hombro?» y registra las hipótesis sin corregirlas.'},
+   {t:'AA',m:'ini',x:'Participa en la lluvia de ideas dando respuesta a la pregunta planteada.'},
+   {t:'AD',m:'des',x:'Explica la sensación, el umbral absoluto y el umbral diferencial, con los aportes de Weber y Fechner.'},
+   {t:'AA',m:'des',x:'Toma notas y distingue el aporte de Weber (regularidad observada) del de Fechner (formalización matemática).'},
+   {t:'AD',m:'des',x:'Explica la adaptación sensorial, responde la pregunta inicial y solicita, en parejas, un ejemplo propio de adaptación.'},
+   {t:'AA',m:'des',x:'En parejas, formula un ejemplo propio de adaptación sensorial distinto al de la ropa.'},
+   {t:'AD',r:'RD',m:'cie',x:'Elige 2 o 3 ejemplos para la plenaria y retroalimenta si son adaptación sensorial o solo una distracción de la atención.'},
+   {t:'AA',m:'cie',x:'Comparte su ejemplo en plenaria y escucha la retroalimentación.'},
+   {t:'AD',r:'RF',m:'cie',x:'Guía una reflexión oral: ¿qué tuvo de distinto tu ejemplo del de tus compañeros y por qué ocurre esa adaptación?'},
+   {t:'AA',m:'cie',x:'Reflexiona y responde de manera oral, explicando por qué ocurre la adaptación sensorial.'}
+  ]},
+ {id:'psi3', kicker:'Psicología · Secuencia 3 de 3', titulo:'Ordena la secuencia de Psicología',
+  asignatura:'Psicología', tema:'2.1.2 Percepción: principios de organización perceptual', modalidad:'Sesión presencial o sincrónica',
+  why:'El <b>inicio</b> parte de una experiencia perceptual (imagen ambigua); el <b>desarrollo</b> presenta los principios y los aplica en un producto por equipo, y el <b>cierre</b> usa una <b>RD</b> sobre ese producto para que el alumno identifique y corrija sus errores.',
+  cards:[
+   {t:'AD',m:'ini',x:'Proyecta una imagen ambigua (jarrón de Rubin), pregunta qué ven y registra las distintas respuestas.'},
+   {t:'AA',m:'ini',x:'Observa la imagen, responde qué percibe y compara su respuesta con la de sus compañeros.'},
+   {t:'AD',m:'des',x:'Presenta el principio figura-fondo, las leyes de organización perceptual y los aportes de Wertheimer, Koffka y Köhler.'},
+   {t:'AA',m:'des',x:'Identifica la figura en la imagen inicial y distingue el aporte de cada autor gestáltico.'},
+   {t:'AD',m:'des',x:'Entrega por equipo una hoja con imágenes nuevas para identificar por escrito el principio gestáltico de cada una.'},
+   {t:'AA',m:'des',x:'En equipo, identifica por escrito el principio gestáltico de cada imagen y entrega la hoja.'},
+   {t:'AD',r:'RD',m:'cie',x:'Revisa las hojas entregadas y retroalimenta la identificación de cada principio gestáltico.'},
+   {t:'AA',m:'cie',x:'Revisa la retroalimentación, identifica los principios que no reconoció y corrige sus respuestas.'}
+  ]}
+];
+SECUENCIAS.forEach(s=>s.cards.forEach((c,i)=>c.id=s.id+'-'+i));
+
+const ACCIONES = [
+ {id:'a1', x:'Iniciar cada tema con una actividad diagnóstica (AD) que recupere los conocimientos previos de mis alumnos.'},
+ {id:'a2', x:'Redactar cada actividad de enseñanza (AD) con su actividad de aprendizaje (AA) como acto reflejo.'},
+ {id:'a3', x:'Dar retroalimentación descriptiva (RD) sobre los productos, señalando logros, faltantes y cómo mejorarlos.'},
+ {id:'a4', x:'Cerrar mis sesiones con una retroalimentación reflexiva (RF) sobre cómo aprendieron y cómo se sintieron.'},
+ {id:'a5', x:'Diseñar productos integradores (organizador gráfico, tríptico, díptico) que evidencien el aprendizaje.'},
+ {id:'a6', x:'Plantear preguntas detonadoras vinculadas con la vida cotidiana de mis alumnos.'},
+ {id:'a7', x:'Planificar el tiempo de inicio, desarrollo y cierre de cada sesión.'},
+ {id:'a8', x:'Dar a conocer el instrumento de evaluación (rúbrica o lista de cotejo) antes de que elaboren el producto.'},
+ {id:'a9', x:'Promover el trabajo colaborativo en parejas o equipos con roles definidos.'},
+ {id:'a10',x:'Integrar recursos visuales o digitales (imágenes, videos, simuladores) en el desarrollo del tema.'},
+ {id:'a11',x:'Retomar al cierre las hipótesis o respuestas del inicio para contrastarlas con lo aprendido.'},
+ {id:'a12',x:'Registrar al final de cada sesión una breve autoevaluación de mi práctica docente.'}
+];
+
+const STEPS = [
+ {id:'registro', label:'Registro'},
+ {id:'teoria', label:'Fundamentos'},
+ {id:'fis', label:'Ejemplo', seq:true},
+ {id:'psi1', label:'Psicología 1', seq:true},
+ {id:'psi2', label:'Psicología 2', seq:true},
+ {id:'psi3', label:'Psicología 3', seq:true},
+ {id:'propia', label:'Mi secuencia'},
+ {id:'reflexion', label:'Reflexión'},
+ {id:'entrega', label:'Entrega PDF'}
+];
+
+/* ================== ESTADO ================== */
+const KEY = 'secuencia-didactica-a2a3-v1';
+let state = {step:0, max:0, f:{asignatura:'Psicología', modalidad:'Sesión presencial o sincrónica', devCount:2, cierre:'RD'}, order:{}, acciones:[]};
+try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && s.f) state = Object.assign(state, s); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ================== UTILIDADES ================== */
+const $ = (s,r=document)=>r.querySelector(s);
+const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let toastT;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),3200); }
+function shuffle(ids){ let a; do{ a=ids.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} } while(a.join()===ids.join()); return a; }
+const countWords = s => (s||'').trim().split(/\s+/).filter(w=>/[A-Za-zÀ-ÿ0-9]/.test(w)).length;
+
+/* ================== REVISIÓN DE REDACCIÓN ================== */
+const ACC = {tambien:'también',asi:'así',despues:'después',ademas:'además',accion:'acción',acciones:'acciones',evaluacion:'evaluación',
+ retroalimentacion:'retroalimentación',sesion:'sesión',educacion:'educación',atencion:'atención',aplicare:'aplicaré',realizare:'realizaré',
+ llevare:'llevaré',utilizare:'utilizaré',implementare:'implementaré',pedire:'pediré',dare:'daré',hare:'haré',revisare:'revisaré',
+ planeare:'planearé',disenare:'diseñaré',diseñare:'diseñaré',registrare:'registraré',promovere:'promoveré',integrare:'integraré',
+ incluire:'incluiré',solicitare:'solicitaré',explicare:'explicaré',presentare:'presentaré',iniciare:'iniciaré',cerrare:'cerraré',
+ retomare:'retomaré',reflexion:'reflexión',participacion:'participación',informacion:'información',planeacion:'planeación',
+ planificacion:'planificación',dia:'día',dias:'días',proposito:'propósito',rubrica:'rúbrica',rubricas:'rúbricas',tematica:'temática',
+ academico:'académico',academica:'académica',segun:'según',proximo:'próximo',proxima:'próxima',ultimo:'último',ultima:'última',
+ metodo:'método',psicologia:'psicología',organizacion:'organización',percepcion:'percepción',sensacion:'sensación',comprension:'comprensión',
+ explicacion:'explicación',exposicion:'exposición',discusion:'discusión',conclusion:'conclusión',situacion:'situación',
+ intencion:'intención',motivacion:'motivación',autoevaluacion:'autoevaluación',coevaluacion:'coevaluación',diagnostico:'diagnóstico',
+ practico:'práctico',practicos:'prácticos',grafico:'gráfico',graficos:'gráficos',triptico:'tríptico',diptico:'díptico',
+ dinamica:'dinámica',dinamicas:'dinámicas',tecnica:'técnica',tecnicas:'técnicas',numero:'número',facil:'fácil',dificil:'difícil',
+ util:'útil',debil:'débil',area:'área',areas:'áreas',estrategia:'estrategia',ejecucion:'ejecución',mediante:'mediante',
+ semanalmente:'semanalmente',tecnologia:'tecnología',interaccion:'interacción',reflexionen:'reflexionen',critico:'crítico',critica:'crítica'};
+Object.keys(ACC).forEach(k=>{ if(ACC[k]===k) delete ACC[k]; });
+function matchCase(w,r){ if(w.length>1 && w===w.toUpperCase()) return r.toUpperCase(); if(w[0]===w[0].toUpperCase()) return r[0].toUpperCase()+r.slice(1); return r; }
+function capsRatio(s){ const l=s.replace(/[^A-Za-zÀ-ÖØ-öø-ÿ]/g,''); if(l.length<16) return 0; return l.replace(/[^A-ZÀ-ÖØ-Þ]/g,'').length/l.length; }
+
+function autofix(s){
+  let x=(s||'').trim().replace(/[ \t]+/g,' ');
+  if(capsRatio(x)>0.6) x=x.toLowerCase();
+  x=x.replace(/ +([,.;:!?)])/g,'$1');
+  x=x.replace(/([,;:])(?=[A-Za-zÀ-ÿ¿¡])/g,'$1 ');
+  x=x.replace(/([a-zà-ÿ]{2,})\.(?=[A-ZÀ-Ý])/g,'$1. ');
+  x=x.replace(/[A-Za-zÀ-ÿ]+/g,w=>{ const r=ACC[w.toLowerCase()]; return r?matchCase(w,r):w; });
+  x=x.replace(/(^|[^A-Za-zÀ-ÿ])([A-Za-zÀ-ÿ]{2,})(\s+\2)(?![A-Za-zÀ-ÿ])/gi,'$1$2');
+  x=x.replace(/(^|[.!?]\s+)([¿¡"«(]?)([a-zà-ÿ])/g,(m,a,b,c)=>a+b+c.toUpperCase());
+  if(x && !/[.!?…)"»]$/.test(x)) x+='.';
+  return x;
+}
+function revisar(t,min){
+  const errors=[], warns=[]; const s=(t||'').trim(); const n=countWords(s);
+  if(!s){ errors.push('Este campo es obligatorio.'); return {errors,warns,fixed:t||'',n}; }
+  if(n<min) errors.push(`Escribe al menos ${min} palabras (llevas ${n}).`);
+  if(capsRatio(s)>0.6) errors.push('Evita escribir todo en MAYÚSCULAS: úsalas solo al inicio de oración y en nombres propios.');
+  const fl=s.match(/[A-Za-zÀ-ÿ]/); if(fl && fl[0]!==fl[0].toUpperCase()) errors.push('Inicia el texto con mayúscula.');
+  if(!/[.!?…)"»]$/.test(s)) errors.push('Cierra el texto con punto final.');
+  const rep=s.match(/(^|[^A-Za-zÀ-ÿ])([A-Za-zÀ-ÿ]{2,})\s+\2(?![A-Za-zÀ-ÿ])/i); if(rep) errors.push(`Hay una palabra repetida: «${rep[2]} ${rep[2]}».`);
+  if(/ {2,}/.test(s)) warns.push('Hay espacios dobles.');
+  if(/ [,.;:]/.test(s)) warns.push('Hay un espacio antes de un signo de puntuación.');
+  if(/[,;:][A-Za-zÀ-ÿ]/.test(s)) warns.push('Falta un espacio después de una coma o punto y coma.');
+  if(/[.!?]\s+[a-zà-ÿ]/.test(s)) warns.push('Usa mayúscula después de punto.');
+  if((s.match(/\?/g)||[]).length>(s.match(/¿/g)||[]).length) warns.push('En español las preguntas abren con «¿».');
+  if((s.match(/!/g)||[]).length>(s.match(/¡/g)||[]).length) warns.push('En español las exclamaciones abren con «¡».');
+  const acc=[...new Set((s.match(/[A-Za-zÀ-ÿ]+/g)||[]).filter(w=>ACC[w.toLowerCase()]).map(w=>`${w} → ${matchCase(w,ACC[w.toLowerCase()])}`))];
+  if(acc.length) warns.push('Revisa los acentos: '+acc.join(', ')+'.');
+  return {errors,warns,fixed:autofix(s),n};
+}
+
+/* ---- componente de campo con revisión ---- */
+function fieldHTML(key,label,min,ph,rows=3,hint=''){
+  return `<div class="field" data-key="${key}" data-min="${min}">
+    <label for="f-${key}">${label}</label>${hint?`<p class="hint">${hint}</p>`:''}
+    <textarea id="f-${key}" rows="${rows}" spellcheck="true" lang="es" placeholder="${esc(ph)}">${esc(state.f[key]||'')}</textarea>
+    <div class="fmeta"><span class="count"></span><button type="button" class="btn-link chk">Revisar redacción</button></div>
+    <div class="fres" hidden></div></div>`;
+}
+function updateCount(fd){
+  const min=+fd.dataset.min, n=countWords($('textarea',fd).value), c=$('.count',fd);
+  c.textContent=`${n} palabra${n===1?'':'s'} · mínimo ${min}`; c.className='count '+(n>=min?'ok':'no');
+}
+function showCheck(fd){
+  const ta=$('textarea',fd), r=revisar(ta.value,+fd.dataset.min), box=$('.fres',fd);
+  box.hidden=false;
+  if(!r.errors.length && !r.warns.length){ box.className='fres clean'; box.innerHTML='✓ Redacción sin observaciones.'; return r; }
+  box.className='fres issues';
+  const canFix = r.fixed.trim() !== ta.value.trim();
+  box.innerHTML=`<b>Revisión de redacción</b><ul>${r.errors.map(e=>`<li class="e">${esc(e)}</li>`).join('')}${r.warns.map(e=>`<li class="w">${esc(e)}</li>`).join('')}</ul>
+    ${canFix?'<button type="button" class="btn-link fix">Aplicar correcciones automáticas</button>':''}
+    <div class="hint" style="margin-top:4px">Las observaciones en rojo deben corregirse para continuar. Revisa también las palabras subrayadas por el corrector del navegador.</div>`;
+  const fb=$('.fix',box); if(fb) fb.onclick=()=>{ ta.value=r.fixed; ta.dispatchEvent(new Event('input')); showCheck(fd); };
+  return r;
+}
+function bindFields(root){
+  $$('.field',root).forEach(fd=>{
+    const ta=$('textarea',fd);
+    updateCount(fd);
+    ta.addEventListener('input',()=>{ state.f[fd.dataset.key]=ta.value; save(); updateCount(fd); });
+    ta.addEventListener('blur',()=>{ if(!$('.fres',fd).hidden) showCheck(fd); });
+    $('.chk',fd).onclick=()=>showCheck(fd);
+  });
+  $$('[data-bind]',root).forEach(el=>{
+    el.addEventListener('input',()=>{ state.f[el.dataset.bind]=el.value; save(); });
+  });
+}
+function validateFields(root){
+  let first=null;
+  $$('.field',root).forEach(fd=>{ const r=revisar($('textarea',fd).value,+fd.dataset.min); if(r.errors.length){ showCheck(fd); if(!first) first=fd; } });
+  if(first){ first.scrollIntoView({behavior:'smooth',block:'center'}); toast('Hay campos por completar o corregir (marcados en rojo).'); return false; }
+  return true;
+}
+
+/* ================== VISTAS ================== */
+function vRegistro(){
+  return `<div class="card">
+   <span class="kicker">Bienvenida</span>
+   <h2>Registro del docente</h2>
+   <p class="lead">Tus datos aparecerán en el PDF final que entregarás como evidencia de las actividades A2 y A3.</p>
+   <div class="grid2">
+     <div><label for="nombre">Nombre completo</label><input type="text" id="nombre" data-bind="nombre" value="${esc(state.f.nombre||'')}" placeholder="Nombre(s) y apellidos" autocomplete="name"></div>
+     <div><label for="plantel">Plantel de adscripción</label><input type="text" id="plantel" data-bind="plantel" value="${esc(state.f.plantel||'')}" placeholder="Nombre o número del plantel"></div>
+   </div>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">Tu recorrido</h3>
+   <ol class="route">
+     <li><span><b>Fundamentos:</b> cómo se estructura una secuencia didáctica (AD, AA, RD y RF).</span></li>
+     <li><span><b>Ejemplo guiado:</b> ordena una secuencia de otra asignatura para reconocer la estructura.</span></li>
+     <li><span><b>Psicología:</b> ordena tres secuencias de la asignatura.</span></li>
+     <li><span><b>Mi secuencia (A2):</b> diseña tu propia secuencia didáctica de un tema de Psicología.</span></li>
+     <li><span><b>Reflexión final (A3):</b> elige 3 acciones de mejora y redacta cómo las llevarás a cabo.</span></li>
+     <li><span><b>Entrega:</b> descarga el PDF con tu secuencia y tu reflexión.</span></li>
+   </ol>
+   <p class="hint" style="margin-top:14px">Tu avance se guarda automáticamente en este navegador.</p>
+  </div>`;
+}
+
+function vTeoria(){
+  return `<div class="card">
+   <span class="kicker">Fundamentos</span>
+   <h2>¿Cómo se estructura una secuencia didáctica?</h2>
+   <p class="lead">Una secuencia didáctica es la organización ordenada de actividades de enseñanza y de aprendizaje que, articuladas entre sí, conducen al alumno al logro de un aprendizaje sobre un tema. Se organiza en tres momentos: <b>inicio</b>, <b>desarrollo</b> y <b>cierre</b>.</p>
+   <div class="gloss">
+     <div class="g ad"><b>AD</b>Actividad de enseñanza: lo que el docente hace o solicita.</div>
+     <div class="g aa"><b>AA</b>Actividad de aprendizaje: lo que el alumno hace en respuesta.</div>
+     <div class="g rd"><b>RD</b>Retroalimentación descriptiva: sobre un producto o desempeño.</div>
+     <div class="g rf"><b>RF</b>Retroalimentación reflexiva: sobre cómo aprendió el alumno.</div>
+   </div>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">La estructura paso a paso</h3>
+   <div class="flow">
+     <div class="frow"><div class="fmom" style="background:#475569">Datos</div><div class="fdata"><b>Tema</b> del programa y <b>modalidad</b>: “En sesión presencial o sincrónica”.</div></div>
+     <div class="frow"><div class="fmom" style="background:var(--ini)">Inicio<small>Diagnóstico</small></div><div class="fbox ad"><b>AD</b> con actividad diagnóstica: pregunta detonadora, imagen o situación que recupere conocimientos previos.</div><div class="farrow">⇄</div><div class="fbox aa"><b>AA</b> responde, participa o comparte lo que sabe.</div></div>
+     <div class="frow"><div class="fmom" style="background:var(--des)">Desarrollo<small>Secuencia 1</small></div><div class="fbox ad"><b>AD</b> presenta o explica el contenido y solicita una tarea.</div><div class="farrow">⇄</div><div class="fbox aa"><b>AA</b> realiza la tarea solicitada (registra, identifica, distingue…).</div></div>
+     <div class="frow"><div class="fmom" style="background:var(--des)">Desarrollo<small>Secuencia 2</small></div><div class="fbox ad"><b>AD</b> profundiza o aplica el contenido.</div><div class="farrow">⇄</div><div class="fbox aa"><b>AA</b> aplica, resuelve o elabora.</div></div>
+     <div class="frow"><div class="fmom" style="background:var(--cie)">Cierre<small>Opción A · RD</small></div><div class="fbox ad"><b>AD + RD</b> retroalimenta de manera descriptiva un producto (tríptico, díptico, organizador…).</div><div class="farrow">⇄</div><div class="fbox aa"><b>AA</b> elabora el producto, revisa la retroalimentación y mejora.</div></div>
+     <div class="frow"><div class="fmom" style="background:var(--cie)">Cierre<small>Opción B · RF</small></div><div class="fbox ad"><b>AD + RF</b> guía una reflexión sobre cómo aprendió o cómo se sintió.</div><div class="farrow">⇄</div><div class="fbox aa"><b>AA</b> comenta cómo aprendió el tema y qué le significó.</div></div>
+   </div>
+   <p class="hint">El cierre puede usar la opción A, la B o ambas (primero RD y después RF).</p>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">El acto reflejo: cada AD tiene su AA</h3>
+   <p>La AA es el reflejo de la AD: lo que el docente <b>solicita</b>, el alumno lo <b>realiza</b>. Por eso el verbo de la AA responde directamente a la AD.</p>
+   <div class="mirror">
+     <div class="fbox ad"><b>AD.</b> Solicita elaborar un organizador gráfico «De la reflexión filosófica a la Psicología científica».</div>
+     <div class="fbox aa"><b>AA.</b> Elabora el organizador gráfico integrando el origen etimológico, los antecedentes y el concepto actual.</div>
+   </div>
+   <div class="tablewrap"><table class="t">
+     <tr><th>Verbos para la AD (docente)</th><th>Verbos para la AA (alumno)</th></tr>
+     <tr><td>Plantea, presenta, explica, expone, proyecta, solicita, modera, guía, retroalimenta, revisa.</td><td>Responde, participa, registra, identifica, distingue, elabora, compara, comparte, corrige, reflexiona.</td></tr>
+   </table></div>
+  </div>
+  <div class="card">
+   <h3 style="margin-top:0">RD y RF: dos formas de retroalimentar</h3>
+   <div class="tablewrap"><table class="t">
+     <tr><th></th><th>Retroalimentación descriptiva (RD)</th><th>Retroalimentación reflexiva (RF)</th></tr>
+     <tr><th>Se centra en</th><td>El producto o desempeño: qué logró, qué falta y cómo mejorarlo.</td><td>El proceso del alumno: cómo aprendió, qué le costó, cómo se sintió.</td></tr>
+     <tr><th>Ejemplo</th><td>“Tu tríptico define bien sensación y percepción; falta un ejemplo de umbral diferencial. Agrégalo en el panel central.”</td><td>“¿Qué te ayudó más a comprender el tema y en qué situación de tu vida lo puedes observar?”</td></tr>
+   </table></div>
+   <h3>Claves de una buena secuencia</h3>
+   <ul class="checklist">
+     <li>Cada AD va seguida de su AA correspondiente.</li>
+     <li>El inicio recupera conocimientos previos con una actividad diagnóstica.</li>
+     <li>El desarrollo avanza de lo general a lo específico, en al menos dos pares AD–AA.</li>
+     <li>El cierre retroalimenta: RD sobre un producto y/o RF sobre el proceso.</li>
+     <li>Cada actividad inicia con un verbo en tercera persona (Presenta, Explica, Elabora…).</li>
+   </ul>
+  </div>`;
+}
+
+function vOrden(seq){
+  const st = state.order[seq.id] || (state.order[seq.id]={attempts:0,solved:false,revealed:false,current:null});
+  if(!st.current) { st.current=shuffle(seq.cards.map(c=>c.id)); save(); }
+  const done = st.solved||st.revealed;
+  const cards = st.current.map((id,i)=>{
+    const c=seq.cards.find(k=>k.id===id);
+    return `<li class="ocard${done?' ok':''}" data-id="${id}"><span class="num">${i+1}</span>
+      <div class="obody"><div class="otags"><span class="tag ${c.t}">${c.t}</span>${c.r?`<span class="tag ${c.r}">${c.r}</span>`:''}${done?`<span class="mom ${c.m}">${MOM[c.m]}</span>`:''}</div><p>${esc(c.x)}</p></div>
+      ${done?'':`<div class="mv"><button type="button" class="up" aria-label="Subir tarjeta">↑</button><button type="button" class="dn" aria-label="Bajar tarjeta">↓</button></div>`}</li>`;
+  }).join('');
+  return `<div class="card">
+    <span class="kicker">${seq.kicker}</span>
+    <h2>${seq.titulo}</h2>
+    <div class="chips"><span class="chip"><b>Asignatura:</b> ${seq.asignatura}</span><span class="chip"><b>Tema:</b> ${seq.tema}</span><span class="chip">${seq.modalidad}</span></div>
+    <p class="instr">${done ? (st.solved?`✓ ¡Secuencia ordenada correctamente${st.attempts===1?' al primer intento':` en ${st.attempts} intentos`}! Observa el momento al que pertenece cada actividad.`:(seq.id==='fis'?'Esta es la secuencia en su orden correcto. Revisa por qué está organizada así.':'Consultaste la solución: quedará registrado en tu PDF que no resolviste esta secuencia. Revisa por qué está organizada así.'))
+      : 'Arrastra las tarjetas (o usa las flechas ↑ ↓) para ordenar la secuencia desde el inicio hasta el cierre. Recuerda: cada <b>AD</b> va seguida de su <b>AA</b>.'}</p>
+    <ol class="olist${done?' done':''}" id="olist">${cards}</ol>
+    ${done?`<div class="why"><b>¿Por qué este orden?</b> ${seq.why}</div>`:`
+    <div class="oactions"><button class="btn" id="verificar">Verificar orden</button><button class="btn ghost" id="solucion" title="${seq.id==='fis'?'Consulta el orden correcto del ejemplo':'Quedará registrado en tu PDF que consultaste la solución'}">Ver solución</button></div>
+    <div class="fb" id="ofb"></div>`}
+  </div>`;
+}
+function bindOrden(seq){
+  const st=state.order[seq.id], ol=$('#olist');
+  if(st.solved||st.revealed) return;
+  const sync=()=>{ st.current=$$('.ocard',ol).map(li=>li.dataset.id); $$('.ocard',ol).forEach((li,i)=>{ $('.num',li).textContent=i+1; li.classList.remove('ok','bad'); }); save(); };
+  if(window.Sortable) Sortable.create(ol,{animation:160,filter:'.mv button',preventOnFilter:false,onEnd:sync});
+  ol.addEventListener('click',e=>{
+    const b=e.target.closest('.mv button'); if(!b) return;
+    const li=b.closest('.ocard');
+    if(b.classList.contains('up') && li.previousElementSibling) ol.insertBefore(li,li.previousElementSibling);
+    if(b.classList.contains('dn') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling,li);
+    sync(); b.focus();
+  });
+  $('#verificar').onclick=()=>{
+    sync(); st.attempts++;
+    let ok=0; $$('.ocard',ol).forEach((li,i)=>{ const good=li.dataset.id===seq.cards[i].id; li.classList.add(good?'ok':'bad'); if(good) ok++; });
+    const fb=$('#ofb');
+    if(ok===seq.cards.length){ st.solved=true; save(); toast('¡Excelente! Secuencia correcta.'); render(); return; }
+    fb.className='fb show bad';
+    fb.innerHTML=`Tienes <b>${ok} de ${seq.cards.length}</b> tarjetas en su lugar. Las marcadas en rojo están fuera de posición. Pista: identifica primero la actividad diagnóstica y la retroalimentación (RD/RF) del cierre.`;
+    save();
+  };
+  const reveal=()=>{ st.revealed=true; st.current=seq.cards.map(c=>c.id); save(); render(); $('#olist').scrollIntoView({behavior:'smooth',block:'start'}); };
+  $('#solucion').onclick=()=>{
+    if(seq.id==='fis') return reveal();
+    const box=$('#ofb');
+    box.className='fb show warnbox';
+    box.innerHTML=`<b>¿Quieres ver la solución?</b> Podrás avanzar, pero en tu PDF quedará registrado que no resolviste esta secuencia y consultaste la solución.
+      <div class="oactions" style="margin-top:10px"><button type="button" class="btn" id="solsi">Sí, ver solución</button><button type="button" class="btn ghost" id="solno">Cancelar</button></div>`;
+    $('#solsi').onclick=reveal;
+    $('#solno').onclick=()=>{ box.className='fb'; box.innerHTML=''; };
+    box.scrollIntoView({behavior:'smooth',block:'center'});
+  };
+}
+
+function vPropia(){
+  const f=state.f, n=f.devCount||2;
+  let dev='';
+  for(let i=1;i<=n;i++){
+    dev+=`<div class="block des"><h3><span class="mom des">Desarrollo</span> Secuencia ${i}${i>2?` <button type="button" class="btn-link rmdev" data-i="${i}" style="margin-left:auto">Quitar</button>`:''}</h3>
+      ${fieldHTML(`dev${i}_ad`,'AD · Actividad de enseñanza',10,i===1?'Ej. Explica el concepto de… con ejemplos cotidianos y solicita registrar las ideas principales.':'Ej. Presenta… y solicita distinguir / aplicar…')}
+      ${fieldHTML(`dev${i}_aa`,'AA · Actividad de aprendizaje (acto reflejo)',6,'Ej. Registra en su cuaderno… / Distingue…')}</div>`;
+  }
+  const c=f.cierre||'RD';
+  return `<div class="card">
+   <span class="kicker">A2 · Secuencia didáctica integradora</span>
+   <h2>Diseña tu propia secuencia</h2>
+   <p class="lead">Elige un tema del programa de Psicología y redacta cada actividad. Cada campo tiene un botón <b>Revisar redacción</b> que señala errores de mayúsculas, puntuación, palabras repetidas y acentos frecuentes.</p>
+   <details class="help"><summary>Recordatorio de la estructura</summary>
+     <p style="margin:8px 0 0;font-size:.92rem"><b>Inicio:</b> AD diagnóstica → AA. <b>Desarrollo:</b> al menos 2 pares AD → AA. <b>Cierre:</b> AD con RD sobre un producto → AA y/o AD con RF → AA. Inicia cada actividad con un verbo en tercera persona (AD: Plantea, Explica, Solicita… · AA: Responde, Elabora, Distingue…).</p>
+   </details>
+   <div class="grid2">
+     <div><label for="asig">Asignatura</label><input type="text" id="asig" data-bind="asignatura" value="${esc(f.asignatura||'')}"></div>
+     <div><label for="mod">Modalidad</label><select id="mod" data-bind="modalidad">
+       ${['Sesión presencial o sincrónica','Sesión presencial','Sesión sincrónica'].map(o=>`<option ${f.modalidad===o?'selected':''}>${o}</option>`).join('')}</select></div>
+   </div>
+   <label for="tema">Tema (con su número del programa)</label>
+   <input type="text" id="tema" data-bind="tema" value="${esc(f.tema||'')}" placeholder="Ej. 3.1.2 Memoria: tipos y procesos">
+  </div>
+  <div class="card">
+   <div class="block ini"><h3><span class="mom ini">Inicio</span> Actividad diagnóstica</h3>
+     ${fieldHTML('ini_ad','AD · Actividad de enseñanza diagnóstica',10,'Ej. Plantea la pregunta detonadora «¿…?» y registra las respuestas en el pizarrón para retomarlas al cierre.')}
+     ${fieldHTML('ini_aa','AA · Actividad de aprendizaje (acto reflejo)',6,'Ej. Responde la pregunta a partir de sus conocimientos previos y comparte con el grupo.')}</div>
+   ${dev}
+   ${n<4?'<button type="button" class="btn ghost" id="adddev">+ Agregar otra secuencia de desarrollo</button>':''}
+   <div class="block cie"><h3><span class="mom cie">Cierre</span> Retroalimentación</h3>
+     <div class="radios" role="radiogroup" aria-label="Tipo de cierre">
+       <label><input type="radio" name="cierre" value="RD" ${c==='RD'?'checked':''}> Descriptiva (RD) con producto</label>
+       <label><input type="radio" name="cierre" value="RF" ${c==='RF'?'checked':''}> Reflexiva (RF)</label>
+       <label><input type="radio" name="cierre" value="AMBOS" ${c==='AMBOS'?'checked':''}> Ambas (RD y después RF)</label>
+     </div>
+     ${c!=='RF'?`<label for="prod">Producto que elaborará el alumno</label><input type="text" id="prod" data-bind="producto" value="${esc(f.producto||'')}" placeholder="Ej. Tríptico, díptico, organizador gráfico, mapa conceptual…">
+       ${fieldHTML('rd_ad','AD · RD · Actividad de enseñanza con retroalimentación descriptiva',10,'Ej. Solicita elaborar un tríptico sobre… y retroalimenta de manera descriptiva qué logró, qué falta y cómo mejorarlo.')}
+       ${fieldHTML('rd_aa','AA · Actividad de aprendizaje (acto reflejo)',6,'Ej. Elabora el tríptico, revisa la retroalimentación y corrige su producto.')}`:''}
+     ${c!=='RD'?`${fieldHTML('rf_ad','AD · RF · Actividad de enseñanza con retroalimentación reflexiva',10,'Ej. Guía una reflexión oral y pregunta: ¿cómo aprendiste el tema y cómo te sentiste con lo revisado?')}
+       ${fieldHTML('rf_aa','AA · Actividad de aprendizaje (acto reflejo)',6,'Ej. Reflexiona y comenta cómo aprendió el tema y qué le significó.')}`:''}
+   </div>
+  </div>`;
+}
+function bindPropia(){
+  $$('input[name=cierre]').forEach(r=>r.onchange=()=>{ state.f.cierre=r.value; save(); rerenderKeepScroll(); });
+  const add=$('#adddev'); if(add) add.onclick=()=>{ state.f.devCount=(state.f.devCount||2)+1; save(); rerenderKeepScroll(); };
+  $$('.rmdev').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i, n=state.f.devCount;
+    for(let k=i;k<n;k++){ state.f[`dev${k}_ad`]=state.f[`dev${k+1}_ad`]||''; state.f[`dev${k}_aa`]=state.f[`dev${k+1}_aa`]||''; }
+    delete state.f[`dev${n}_ad`]; delete state.f[`dev${n}_aa`]; state.f.devCount=n-1; save(); rerenderKeepScroll();
+  });
+}
+
+function vReflexion(){
+  const sel=state.acciones;
+  const items=ACCIONES.map(a=>`<label class="act${sel.includes(a.id)?' sel':''}"><input type="checkbox" value="${a.id}" ${sel.includes(a.id)?'checked':''}> <span>${a.x}</span></label>`).join('');
+  return `<div class="card">
+   <span class="kicker">A3 · Reflexión final</span>
+   <h2>Compromiso de mejora con acción concreta</h2>
+   <p class="lead">Después de diseñar tu secuencia, elige <b>3 acciones</b> que te comprometes a incorporar en tu práctica docente. Para cada una, redacta en al menos <b>30 palabras</b> cómo la llevarás a cabo.</p>
+   <p>Seleccionadas: <span class="counter-sel" id="nsel">${sel.length} de 3</span></p>
+   <div class="acts" id="acts">${items}</div>
+  </div>
+  <div id="redacciones">${vRedacciones()}</div>`;
+}
+function vRedacciones(){
+  if(!state.acciones.length) return '';
+  return `<div class="card">${state.acciones.map((id,i)=>{
+    const a=ACCIONES.find(x=>x.id===id);
+    return `<div class="block" style="border-left:5px solid var(--brand)">${fieldHTML('ref_'+id,`${i+1}. ${esc(a.x)}`,30,'Ej. A partir del próximo parcial, al iniciar cada tema aplicaré… Lo haré mediante… y sabré que lo logré cuando…',5,'Responde: ¿qué harás?, ¿cuándo?, ¿cómo? y ¿con qué evidencia sabrás que lo lograste?')}</div>`;
+  }).join('')}</div>`;
+}
+function bindReflexion(){
+  $$('#acts input').forEach(cb=>cb.onchange=()=>{
+    if(cb.checked){
+      if(state.acciones.length>=3){ cb.checked=false; toast('Solo puedes elegir 3 acciones. Desmarca una para cambiarla.'); return; }
+      state.acciones.push(cb.value);
+    } else state.acciones=state.acciones.filter(x=>x!==cb.value);
+    cb.closest('.act').classList.toggle('sel',cb.checked);
+    $('#nsel').textContent=`${state.acciones.length} de 3`;
+    save(); const r=$('#redacciones'); r.innerHTML=vRedacciones(); bindFields(r);
+  });
+}
+
+/* ---- resumen / entrega ---- */
+function ordenResumen(){
+  return SECUENCIAS.map(s=>{ const st=state.order[s.id]||{};
+    const r = st.solved?`resuelta en ${st.attempts} intento${st.attempts===1?'':'s'}`:st.revealed?(s.id==='fis'?'revisó la solución del ejemplo':`no resuelta, consultó la solución (${st.attempts?`${st.attempts} intento${st.attempts===1?'':'s'} previo${st.attempts===1?'':'s'}`:'sin intentos previos'})`):'pendiente';
+    return {t:`${s.asignatura} — ${s.tema}`, r};
+  });
+}
+function propiaBloques(){
+  const f=state.f, b=[];
+  b.push({m:'Inicio · Diagnóstico', p:[['AD',f.ini_ad],['AA',f.ini_aa]]});
+  for(let i=1;i<=(f.devCount||2);i++) b.push({m:`Desarrollo · Secuencia ${i}`, p:[['AD',f[`dev${i}_ad`]],['AA',f[`dev${i}_aa`]]]});
+  if(f.cierre!=='RF') b.push({m:`Cierre · Retroalimentación descriptiva (RD)${f.producto?' · Producto: '+f.producto:''}`, p:[['AD · RD',f.rd_ad],['AA',f.rd_aa]]});
+  if(f.cierre!=='RD') b.push({m:'Cierre · Retroalimentación reflexiva (RF)', p:[['AD · RF',f.rf_ad],['AA',f.rf_aa]]});
+  return b;
+}
+const fecha = () => new Date().toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'});
+function vEntrega(){
+  const f=state.f;
+  return `<div class="card no-print">
+    <span class="kicker">Entrega</span>
+    <h2>¡Listo! Revisa y descarga tu PDF</h2>
+    <p class="lead">Revisa la vista previa. Si necesitas corregir algo, usa los botones de arriba para regresar a esa sección; tus respuestas se conservan.</p>
+    <div class="oactions"><button class="btn" id="pdf">⬇ Descargar PDF</button><button class="btn ghost" id="imprimir">Imprimir / Guardar como PDF</button></div>
+  </div>
+  <div class="card" id="resumen">
+    <h2>Secuencia didáctica integradora y reflexión final</h2>
+    <p class="hint">A2 · Diseño didáctico de un tema de Psicología · A3 · Reflexión final</p>
+    <div class="tablewrap"><table class="t"><tr><th>Docente</th><td>${esc(f.nombre)}</td></tr><tr><th>Plantel de adscripción</th><td>${esc(f.plantel)}</td></tr><tr><th>Fecha</th><td>${fecha()}</td></tr></table></div>
+    <h3>1. Actividades de ordenamiento</h3>
+    <ul>${ordenResumen().map(o=>`<li>${esc(o.t)}: <b>${o.r}</b></li>`).join('')}</ul>
+    <h3>2. Mi secuencia didáctica (A2)</h3>
+    <div class="tablewrap"><table class="t"><tr><th>Asignatura</th><td>${esc(f.asignatura)}</td></tr><tr><th>Tema</th><td>${esc(f.tema)}</td></tr><tr><th>Modalidad</th><td>${esc(f.modalidad)}</td></tr></table></div>
+    ${propiaBloques().map(b=>`<div class="rmom">${esc(b.m)}</div>${b.p.map(p=>`<div class="rpair"><span class="tag ${p[0].includes('RD')?'RD':p[0].includes('RF')?'RF':p[0]}" style="align-self:start;text-align:center">${p[0]}</span><span>${esc(p[1])}</span></div>`).join('')}`).join('')}
+    <h3>3. Reflexión final: compromiso de mejora (A3)</h3>
+    ${state.acciones.map((id,i)=>`<p style="margin-bottom:4px"><b>${i+1}. ${esc(ACCIONES.find(a=>a.id===id).x)}</b></p><p style="margin-top:0">${esc(f['ref_'+id])}</p>`).join('')}
+    <div class="sign"><div>${esc(f.nombre)}<br>Firma del docente</div></div>
+  </div>`;
+}
+function bindEntrega(){ $('#pdf').onclick=generarPDF; $('#imprimir').onclick=()=>window.print(); }
+
+/* ================== PDF ================== */
+function clean(s){
+  return String(s??'').replace(/[“”«»„]/g,'"').replace(/[‘’]/g,"'").replace(/[→⇄]/g,'->').replace(/[–—]/g,'-').replace(/…/g,'...').replace(/λ/g,'lambda').replace(/[^\x0A\x20-\x7E\xA0-\xFF]/g,'');
+}
+function generarPDF(){
+  if(!window.jspdf){ alert('No se pudo cargar el generador de PDF (revisa tu conexión a internet). Se abrirá la ventana de impresión: elige «Guardar como PDF».'); window.print(); return; }
+  const {jsPDF}=window.jspdf, doc=new jsPDF({unit:'mm',format:'letter'});
+  const W=215.9,H=279.4,M=18,CW=W-2*M, BR=[11,107,58], GOLD=[201,162,39], INK=[30,41,59], MUT=[91,100,118];
+  const TAGC={AD:[67,56,202],AA:[15,118,110],RD:[180,83,9],RF:[190,24,93]};
+  let y=0; const f=state.f;
+  const need=h=>{ if(y+h>H-M-6){ doc.addPage(); y=M; } };
+  function para(str,{size=10.5,style='normal',color=INK,indent=0,gap=2}={}){
+    doc.setFont('helvetica',style); doc.setFontSize(size); doc.setTextColor(...color);
+    const lh=size*0.3528*1.4, lines=doc.splitTextToSize(clean(str),CW-indent);
+    lines.forEach(ln=>{ need(lh); doc.text(ln,M+indent,y+lh*0.75); y+=lh; }); y+=gap;
+  }
+  function heading(str){ need(16); y+=3; doc.setFillColor(...BR); doc.roundedRect(M,y,CW,8.5,1.5,1.5,'F'); doc.setFillColor(...GOLD); doc.rect(M,y,2.2,8.5,'F'); doc.setFont('helvetica','bold'); doc.setFontSize(11.5); doc.setTextColor(255,255,255); doc.text(clean(str),M+3.5,y+5.9); y+=12.5; }
+  function kv(rows){ doc.setFontSize(10.5); rows.forEach(([k,v])=>{ doc.setFont('helvetica','bold'); const lines=doc.splitTextToSize(clean(v),CW-48); const h=Math.max(1,lines.length)*5.2+2.5; need(h);
+      doc.setDrawColor(223,228,238); doc.setFillColor(241,245,249); doc.rect(M,y,44,h,'FD'); doc.rect(M+44,y,CW-44,h,'S');
+      doc.setTextColor(...INK); doc.text(clean(k),M+2.5,y+5.2); doc.setFont('helvetica','normal'); lines.forEach((ln,i)=>doc.text(ln,M+47,y+5.2+i*5.2)); y+=h; }); y+=4; }
+  function pair(tag,text){
+    doc.setFont('helvetica','normal'); doc.setFontSize(10.5);
+    const lh=5.2, lines=doc.splitTextToSize(clean(text||''),CW-22); need(lh*Math.min(lines.length,2)+1);
+    const key=tag.includes('RD')?'RD':tag.includes('RF')?'RF':tag.slice(0,2); doc.setFillColor(...TAGC[key]);
+    doc.roundedRect(M,y+0.4,18,5.4,1.2,1.2,'F'); doc.setFont('helvetica','bold'); doc.setFontSize(8.5); doc.setTextColor(255,255,255); doc.text(clean(tag),M+9,y+4.2,{align:'center'});
+    doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.setTextColor(...INK);
+    lines.forEach(ln=>{ need(lh); doc.text(ln,M+22,y+4.3); y+=lh; }); y+=2.2;
+  }
+  // Encabezado
+  doc.setFillColor(...BR); doc.rect(0,0,W,30,'F'); doc.setFillColor(...GOLD); doc.rect(0,30,W,1.8,'F');
+  doc.setTextColor(255,255,255); doc.setFont('helvetica','bold'); doc.setFontSize(17); doc.text('Secuencia didáctica integradora y reflexión final',M,14);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10.5); doc.text(clean('A2 · Diseño didáctico de un tema de Psicología   |   A3 · Reflexión final'),M,22);
+  y=38;
+  kv([['Docente',f.nombre],['Plantel de adscripción',f.plantel],['Fecha',fecha()]]);
+  heading('1. Actividades de ordenamiento');
+  ordenResumen().forEach(o=>para(`-  ${o.t}: ${o.r}.`,{gap:1}));
+  y+=2;
+  heading('2. Mi secuencia didáctica (A2)');
+  kv([['Asignatura',f.asignatura],['Tema',f.tema],['Modalidad',f.modalidad]]);
+  propiaBloques().forEach(b=>{ need(18); para(b.m,{size:10.5,style:'bold',color:BR,gap:1.5}); b.p.forEach(p=>pair(p[0],p[1])); y+=1.5; });
+  heading('3. Reflexión final: compromiso de mejora (A3)');
+  state.acciones.forEach((id,i)=>{ need(18); para(`${i+1}. ${ACCIONES.find(a=>a.id===id).x}`,{style:'bold',color:BR,gap:1.5}); para(f['ref_'+id],{gap:4}); });
+  need(34); y+=20; doc.setDrawColor(...INK); doc.line(W/2-40,y,W/2+40,y);
+  doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(...INK); doc.text(clean(f.nombre),W/2,y+5,{align:'center'}); doc.setTextColor(...MUT); doc.text('Firma del docente',W/2,y+10,{align:'center'});
+  const n=doc.getNumberOfPages();
+  for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFontSize(8.5); doc.setTextColor(...MUT); doc.text(clean(f.nombre),M,H-9); doc.text(`Página ${i} de ${n}`,W-M,H-9,{align:'right'}); }
+  const nom=clean(f.nombre).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'');
+  doc.save(`A2_A3_Secuencia_${nom||'docente'}.pdf`);
+  toast('PDF generado. Revisa tu carpeta de descargas.');
+}
+
+/* ================== NAVEGACIÓN ================== */
+function validate(){
+  const id=STEPS[state.step].id, f=state.f;
+  if(id==='registro'){
+    if(countWords(f.nombre)<2){ toast('Escribe tu nombre completo (nombre y apellidos).'); $('#nombre').focus(); return false; }
+    if(!(f.plantel||'').trim()){ toast('Escribe tu plantel de adscripción.'); $('#plantel').focus(); return false; }
+    f.nombre=f.nombre.trim().replace(/\s+/g,' '); f.plantel=f.plantel.trim(); save(); return true;
+  }
+  if(STEPS[state.step].seq){ const st=state.order[id]; if(!(st&&(st.solved||st.revealed))){ toast('Ordena la secuencia y verifícala, o consulta la solución, para continuar.'); return false; } return true; }
+  if(id==='propia'){
+    if(!(f.asignatura||'').trim()){ toast('Escribe la asignatura.'); $('#asig').focus(); return false; }
+    if(countWords(f.tema)<2){ toast('Escribe el tema de tu secuencia.'); $('#tema').focus(); return false; }
+    if(f.cierre!=='RF' && !(f.producto||'').trim()){ toast('Indica el producto que elaborará el alumno.'); $('#prod').focus(); return false; }
+    return validateFields($('#app'));
+  }
+  if(id==='reflexion'){
+    if(state.acciones.length!==3){ toast('Elige exactamente 3 acciones de mejora.'); return false; }
+    return validateFields($('#app'));
+  }
+  return true;
+}
+function go(i){ state.step=i; state.max=Math.max(state.max,i); save(); render(); window.scrollTo({top:0,behavior:'smooth'}); }
+function rerenderKeepScroll(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
+function render(){
+  const s=STEPS[state.step], app=$('#app');
+  $('#progress').innerHTML=STEPS.map((st,i)=>`<button class="pill${i===state.step?' current':''}${i<=state.max&&i!==state.step?' visited':''}" data-i="${i}" ${i<=state.max?'':'disabled'}>${st.label}</button>`).join('');
+  $$('#progress .pill').forEach(p=>p.onclick=()=>{ const i=+p.dataset.i; if(i<=state.max && i!==state.step) go(i); });
+  if(s.id==='registro') app.innerHTML=vRegistro();
+  else if(s.id==='teoria') app.innerHTML=vTeoria();
+  else if(s.seq) app.innerHTML=vOrden(SECUENCIAS.find(q=>q.id===s.id));
+  else if(s.id==='propia') app.innerHTML=vPropia();
+  else if(s.id==='reflexion') app.innerHTML=vReflexion();
+  else if(s.id==='entrega') app.innerHTML=vEntrega();
+  if(s.id!=='entrega') app.insertAdjacentHTML('beforeend',`<div class="reset no-print"><button type="button" class="btn-link" id="reset" style="color:var(--muted)">Borrar mi avance y empezar de nuevo</button></div>`);
+  bindFields(app);
+  if(s.seq) bindOrden(SECUENCIAS.find(q=>q.id===s.id));
+  if(s.id==='propia') bindPropia();
+  if(s.id==='reflexion') bindReflexion();
+  if(s.id==='entrega') bindEntrega();
+  const r=$('#reset'); if(r) r.onclick=()=>{
+    if(!r.dataset.armed){ r.dataset.armed='1'; r.textContent='¿Seguro? Se borrarán todas tus respuestas. Haz clic de nuevo para confirmar.'; r.style.color='var(--bad)'; return; }
+    try{localStorage.removeItem(KEY);}catch(e){} location.reload(); };
+  $('#prev').style.visibility=state.step===0?'hidden':'visible';
+  $('#next').style.visibility=state.step===STEPS.length-1?'hidden':'visible';
+  $('#next').textContent=state.step===0?'Comenzar →':'Continuar →';
+  $('#navinfo').textContent=`Paso ${state.step+1} de ${STEPS.length} · ${s.label}`;
+}
+$('#prev').onclick=()=>{ if(state.step>0) go(state.step-1); };
+$('#next').onclick=()=>{ if(validate()) go(state.step+1); };
+render();
+</script>
+</body>
+</html>
