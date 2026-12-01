@@ -93,6 +93,7 @@ table.t th{background:#f1f5f9}
 .num{flex:0 0 28px;height:28px;border-radius:50%;background:#f1f5f9;font-weight:700;font-size:.85rem;display:grid;place-items:center;align-self:center}
 .obody{flex:1;min-width:0}
 .obody p{margin:4px 0 0;font-size:.93rem}
+b.verb{background:var(--gold-soft);color:var(--green-dark);padding:0 4px;border-radius:4px;box-shadow:inset 0 -2px 0 var(--gold)}
 .otags{display:flex;gap:5px;flex-wrap:wrap}
 .tag{font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 7px;letter-spacing:.03em}
 .tag.AD{background:var(--ad-soft);color:var(--ad)} .tag.AA{background:var(--aa-soft);color:var(--aa)}
@@ -183,58 +184,58 @@ const SECUENCIAS = [
  {id:'fis', kicker:'Ejemplo guiado', titulo:'Ordena una secuencia de ejemplo',
   asignatura:'Física (Ondulatoria y Estática)', tema:'1.1 Ondas mecánicas: características, ondas transversales y longitudinales',
   modalidad:'Sesión presencial o sincrónica',
-  why:'La secuencia inicia con un <b>diagnóstico</b> a partir de fenómenos cotidianos; el <b>desarrollo</b> avanza de lo general (características de las ondas) a lo específico (tipos de onda), y el <b>cierre</b> usa una <b>RD</b> para retroalimentar lo trabajado. Observa que cada AD va seguida de su AA, que es su acto reflejo.',
+  why:'La secuencia inicia con un <b>diagnóstico</b> a partir de fenómenos cotidianos; el <b>desarrollo</b> avanza de lo general (características de las ondas) a lo específico (tipos de onda), y el <b>cierre</b> usa una <b>RD</b> para retroalimentar lo trabajado. Las palabras <b class="verb">resaltadas</b> marcan el acto reflejo: lo que la AD <b>solicita</b> es exactamente lo que la AA <b>realiza</b>.',
   cards:[
-   {t:'AD',m:'ini',x:'Presenta situaciones cotidianas con ondas (agua, cuerda, resorte, sismo) y pregunta: ¿qué se propaga?, ¿la materia viaja con la onda?'},
-   {t:'AA',m:'ini',x:'Responde las preguntas con sus conocimientos previos y comparte sus respuestas con el grupo.'},
-   {t:'AD',m:'des',x:'Explica las características y los elementos de las ondas mecánicas con gráficos y demostraciones con cuerdas y resortes.'},
-   {t:'AA',m:'des',x:'Identifica y representa los elementos de una onda mecánica en situaciones cotidianas.'},
-   {t:'AD',m:'des',x:'Explica las ondas transversales y longitudinales según la dirección de vibración y la de propagación.'},
-   {t:'AA',m:'des',x:'Genera ambos tipos de onda con una cuerda y un resorte, y registra sus diferencias.'},
-   {t:'AD',r:'RD',m:'cie',x:'Retroalimenta las participaciones y aclara dudas sobre los conceptos y procedimientos estudiados.'},
-   {t:'AA',m:'cie',x:'Escucha la retroalimentación, plantea sus dudas y corrige o complementa sus apuntes.'}
+   {t:'AD',m:'ini',x:'Presenta situaciones cotidianas con ondas (agua, cuerda, resorte, sismo), pregunta ¿qué se propaga? y ¿la materia viaja con la onda?, y **solicita responder** con sus conocimientos previos y **compartir** sus respuestas con el grupo.'},
+   {t:'AA',m:'ini',x:'**Responde** las preguntas con sus conocimientos previos y **comparte** sus respuestas con el grupo.'},
+   {t:'AD',m:'des',x:'Explica las características y los elementos de las ondas mecánicas con demostraciones con cuerdas y resortes, y **solicita identificar y representar** esos elementos en situaciones cotidianas.'},
+   {t:'AA',m:'des',x:'**Identifica y representa** los elementos de una onda mecánica en situaciones cotidianas.'},
+   {t:'AD',m:'des',x:'Explica las ondas transversales y longitudinales, y **solicita generar** ambos tipos de onda con una cuerda y un resorte **y registrar** sus diferencias.'},
+   {t:'AA',m:'des',x:'**Genera** ondas transversales y longitudinales con una cuerda y un resorte **y registra** sus diferencias.'},
+   {t:'AD',r:'RD',m:'cie',x:'**Retroalimenta de manera descriptiva** los registros de diferencias entre ondas, aclara dudas y **solicita corregir o complementar** sus apuntes.'},
+   {t:'AA',m:'cie',x:'**Escucha** la retroalimentación, plantea sus dudas y **corrige o complementa** sus apuntes.'}
   ]},
  {id:'psi1', kicker:'Psicología · Secuencia 1 de 3', titulo:'Ordena la secuencia de Psicología',
   asignatura:'Psicología', tema:'1.1 Concepto de psicología y definición etimológica', modalidad:'Sesión presencial o sincrónica',
   why:'El <b>inicio</b> recupera conocimientos previos con preguntas detonadoras; el <b>desarrollo</b> va del concepto y su etimología a su consolidación como ciencia; el <b>cierre</b> integra todo en un producto (organizador gráfico) y termina con una <b>RF</b> para que el alumno argumente lo aprendido.',
   cards:[
-   {t:'AD',m:'ini',x:'Recupera conocimientos previos con preguntas detonadoras: ¿qué es la Psicología?, ¿qué significa la palabra?, ¿siempre ha sido una ciencia?'},
+   {t:'AD',m:'ini',x:'Plantea preguntas detonadoras: ¿qué es la Psicología?, ¿qué significa la palabra?, ¿siempre ha sido una ciencia?, y solicita responder verbalmente a partir de sus conocimientos previos.'},
    {t:'AA',m:'ini',x:'Responde verbalmente a partir de sus conocimientos previos.'},
-   {t:'AD',m:'des',x:'Expone el concepto actual de Psicología y su etimología: psyché (alma/mente) y logos (estudio o tratado).'},
+   {t:'AD',m:'des',x:'Expone el concepto actual de Psicología y su etimología, psyché (alma/mente) y logos (estudio o tratado), y solicita registrar en su cuaderno los conceptos e ideas principales.'},
    {t:'AA',m:'des',x:'Registra en su cuaderno los conceptos e ideas principales.'},
-   {t:'AD',m:'des',x:'Explica el paso de la reflexión filosófica a la ciencia, destacando el laboratorio de Wilhelm Wundt (1879).'},
+   {t:'AD',m:'des',x:'Explica el paso de la reflexión filosófica a la ciencia, destacando el laboratorio de Wilhelm Wundt (1879), y solicita identificar los elementos que permitieron su consolidación como ciencia.'},
    {t:'AA',m:'des',x:'Identifica los elementos que permitieron consolidar a la Psicología como ciencia.'},
    {t:'AD',m:'cie',x:'Solicita elaborar el organizador gráfico «De la reflexión filosófica a la Psicología científica».'},
    {t:'AA',m:'cie',x:'Elabora el organizador: origen etimológico, antecedentes filosóficos, estudio experimental, consolidación científica y concepto actual.'},
-   {t:'AD',r:'RF',m:'cie',x:'Con base en su organizador, pregunta: ¿por qué actualmente podemos considerar a la Psicología una ciencia?'},
+   {t:'AD',r:'RF',m:'cie',x:'Con base en su organizador, plantea ¿por qué actualmente podemos considerar a la Psicología una ciencia? y solicita responder argumentando.'},
    {t:'AA',m:'cie',x:'Responde argumentando con los elementos que identificó en su organizador.'}
   ]},
  {id:'psi2', kicker:'Psicología · Secuencia 2 de 3', titulo:'Ordena la secuencia de Psicología',
   asignatura:'Psicología', tema:'2.1.1 Procesos sensoriales: umbrales y adaptación', modalidad:'Sesión presencial o sincrónica',
   why:'La pregunta detonadora del <b>inicio</b> se retoma en el desarrollo para responderla con los conceptos aprendidos. El <b>cierre</b> combina ambas retroalimentaciones: primero una <b>RD</b> sobre los ejemplos de los alumnos y después una <b>RF</b> sobre su propio aprendizaje.',
   cards:[
-   {t:'AD',m:'ini',x:'Pregunta: «¿por qué dejas de sentir la ropa que traes puesta, pero sí notas cuando alguien te toca el hombro?» y registra las hipótesis sin corregirlas.'},
+   {t:'AD',m:'ini',x:'Plantea la pregunta «¿por qué dejas de sentir la ropa que traes puesta, pero sí notas cuando alguien te toca el hombro?», solicita responder en lluvia de ideas y registra las hipótesis sin corregirlas.'},
    {t:'AA',m:'ini',x:'Participa en la lluvia de ideas dando respuesta a la pregunta planteada.'},
-   {t:'AD',m:'des',x:'Explica la sensación, el umbral absoluto y el umbral diferencial, con los aportes de Weber y Fechner.'},
+   {t:'AD',m:'des',x:'Explica la sensación, el umbral absoluto y el umbral diferencial, y solicita tomar notas y distinguir el aporte de Weber del de Fechner.'},
    {t:'AA',m:'des',x:'Toma notas y distingue el aporte de Weber (regularidad observada) del de Fechner (formalización matemática).'},
-   {t:'AD',m:'des',x:'Explica la adaptación sensorial, responde la pregunta inicial y solicita, en parejas, un ejemplo propio de adaptación.'},
+   {t:'AD',m:'des',x:'Explica la adaptación sensorial, responde la pregunta inicial y solicita formular, en parejas, un ejemplo propio de adaptación sensorial.'},
    {t:'AA',m:'des',x:'En parejas, formula un ejemplo propio de adaptación sensorial distinto al de la ropa.'},
-   {t:'AD',r:'RD',m:'cie',x:'Elige 2 o 3 ejemplos para la plenaria y retroalimenta si son adaptación sensorial o solo una distracción de la atención.'},
+   {t:'AD',r:'RD',m:'cie',x:'Solicita compartir 2 o 3 ejemplos en plenaria y retroalimenta de manera descriptiva si son adaptación sensorial o solo una distracción de la atención.'},
    {t:'AA',m:'cie',x:'Comparte su ejemplo en plenaria y escucha la retroalimentación.'},
-   {t:'AD',r:'RF',m:'cie',x:'Guía una reflexión oral: ¿qué tuvo de distinto tu ejemplo del de tus compañeros y por qué ocurre esa adaptación?'},
+   {t:'AD',r:'RF',m:'cie',x:'Guía una reflexión oral y solicita responder: ¿qué tuvo de distinto tu ejemplo del de tus compañeros y por qué ocurre esa adaptación?'},
    {t:'AA',m:'cie',x:'Reflexiona y responde de manera oral, explicando por qué ocurre la adaptación sensorial.'}
   ]},
  {id:'psi3', kicker:'Psicología · Secuencia 3 de 3', titulo:'Ordena la secuencia de Psicología',
   asignatura:'Psicología', tema:'2.1.2 Percepción: principios de organización perceptual', modalidad:'Sesión presencial o sincrónica',
   why:'El <b>inicio</b> parte de una experiencia perceptual (imagen ambigua); el <b>desarrollo</b> presenta los principios y los aplica en un producto por equipo, y el <b>cierre</b> usa una <b>RD</b> sobre ese producto para que el alumno identifique y corrija sus errores.',
   cards:[
-   {t:'AD',m:'ini',x:'Proyecta una imagen ambigua (jarrón de Rubin), pregunta qué ven y registra las distintas respuestas.'},
+   {t:'AD',m:'ini',x:'Proyecta una imagen ambigua (jarrón de Rubin), pregunta qué perciben, registra las respuestas y solicita compararlas con las de sus compañeros.'},
    {t:'AA',m:'ini',x:'Observa la imagen, responde qué percibe y compara su respuesta con la de sus compañeros.'},
-   {t:'AD',m:'des',x:'Presenta el principio figura-fondo, las leyes de organización perceptual y los aportes de Wertheimer, Koffka y Köhler.'},
+   {t:'AD',m:'des',x:'Presenta el principio figura-fondo, las leyes gestálticas y los aportes de Wertheimer, Koffka y Köhler, y solicita identificar la figura en la imagen inicial y distinguir el aporte de cada autor.'},
    {t:'AA',m:'des',x:'Identifica la figura en la imagen inicial y distingue el aporte de cada autor gestáltico.'},
-   {t:'AD',m:'des',x:'Entrega por equipo una hoja con imágenes nuevas para identificar por escrito el principio gestáltico de cada una.'},
+   {t:'AD',m:'des',x:'Entrega por equipo una hoja con imágenes nuevas y solicita identificar por escrito el principio gestáltico de cada una y entregarla.'},
    {t:'AA',m:'des',x:'En equipo, identifica por escrito el principio gestáltico de cada imagen y entrega la hoja.'},
-   {t:'AD',r:'RD',m:'cie',x:'Revisa las hojas entregadas y retroalimenta la identificación de cada principio gestáltico.'},
+   {t:'AD',r:'RD',m:'cie',x:'Revisa las hojas, retroalimenta de manera descriptiva la identificación de cada principio y solicita corregir las respuestas incorrectas.'},
    {t:'AA',m:'cie',x:'Revisa la retroalimentación, identifica los principios que no reconoció y corrige sus respuestas.'}
   ]}
 ];
@@ -277,6 +278,7 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>Array.from(r.querySelectorAll(s));
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="verb">$1</b>');
 let toastT;
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),3200); }
 function shuffle(ids){ let a; do{ a=ids.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} } while(a.join()===ids.join()); return a; }
@@ -462,7 +464,7 @@ function vOrden(seq){
   const cards = st.current.map((id,i)=>{
     const c=seq.cards.find(k=>k.id===id);
     return `<li class="ocard${done?' ok':''}" data-id="${id}"><span class="num">${i+1}</span>
-      <div class="obody"><div class="otags"><span class="tag ${c.t}">${c.t}</span>${c.r?`<span class="tag ${c.r}">${c.r}</span>`:''}${done?`<span class="mom ${c.m}">${MOM[c.m]}</span>`:''}</div><p>${esc(c.x)}</p></div>
+      <div class="obody"><div class="otags"><span class="tag ${c.t}">${c.t}</span>${c.r?`<span class="tag ${c.r}">${c.r}</span>`:''}${done?`<span class="mom ${c.m}">${MOM[c.m]}</span>`:''}</div><p>${fmt(c.x)}</p></div>
       ${done?'':`<div class="mv"><button type="button" class="up" aria-label="Subir tarjeta">↑</button><button type="button" class="dn" aria-label="Bajar tarjeta">↓</button></div>`}</li>`;
   }).join('');
   return `<div class="card">
@@ -470,7 +472,7 @@ function vOrden(seq){
     <h2>${seq.titulo}</h2>
     <div class="chips"><span class="chip"><b>Asignatura:</b> ${seq.asignatura}</span><span class="chip"><b>Tema:</b> ${seq.tema}</span><span class="chip">${seq.modalidad}</span></div>
     <p class="instr">${done ? (st.solved?`✓ ¡Secuencia ordenada correctamente${st.attempts===1?' al primer intento':` en ${st.attempts} intentos`}! Observa el momento al que pertenece cada actividad.`:(seq.id==='fis'?'Esta es la secuencia en su orden correcto. Revisa por qué está organizada así.':'Consultaste la solución: quedará registrado en tu PDF que no resolviste esta secuencia. Revisa por qué está organizada así.'))
-      : 'Arrastra las tarjetas (o usa las flechas ↑ ↓) para ordenar la secuencia desde el inicio hasta el cierre. Recuerda: cada <b>AD</b> va seguida de su <b>AA</b>.'}</p>
+      : 'Arrastra las tarjetas (o usa las flechas ↑ ↓) para ordenar la secuencia desde el inicio hasta el cierre. Recuerda: cada <b>AD</b> va seguida de su <b>AA</b>.'+(seq.id==='fis'?' Las palabras <b class="verb">resaltadas</b> te ayudan a unir cada AD con su AA.':'')}</p>
     <ol class="olist${done?' done':''}" id="olist">${cards}</ol>
     ${done?`<div class="why"><b>¿Por qué este orden?</b> ${seq.why}</div>`:`
     <div class="oactions"><button class="btn" id="verificar">Verificar orden</button><button class="btn ghost" id="solucion" title="${seq.id==='fis'?'Consulta el orden correcto del ejemplo':'Quedará registrado en tu PDF que consultaste la solución'}">Ver solución</button></div>
